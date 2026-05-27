@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLO World Table</title>
+
+    <!-- ============================================
+         GOOGLE FONTS
+         - To change fonts, visit fonts.google.com
+         - Replace the font names in the URL and in style.css
+         ============================================ -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body>
+    <!-- ============================================
+         NAVIGATION: Fixed header with mobile toggle
+         - Change the nav links to match your story sections
+         - The hamburger menu appears on screens under 768px
+         ============================================ -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="img/logo3.png" width="70" height="65" alt="SLO World Table">
+            </div>
+            <button class="hamburger" onclick="toggleNav()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#photos">G Brothers</a></li>
+                <li><a href="#audio">Home Dish</a></li>
+                <li><a href="#video">Kumi Ko</a></li>
+                <li><a href="#infographic">Location and Statistics</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         HERO SECTION: Full-screen image + headline
+         - Change the background image in style.css
+         - Look for ".hero" in the CSS file
+         - Edit the headline and deck text below
+         ============================================ -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>The impact of immigrant-owned restaurants in San Luis Obispo
+</h1>
+            <p class="deck">San Luis Obispo is home to many different ethnic restaurants. Immigrants from all over the world have found their way to SLO, each with their own story and style.</p>
+            <p class="byline">By Colby Love | May 13, 2026</p>
+        </div>
+    </section>
+
+    <!-- ============================================
+         STORY TEXT SECTION
+         - Write your full story here
+         - Use multiple <p> tags for multiple paragraphs
+         ============================================ -->
+    <section class="section story-text">
+        <p>All across San Luis Obispo, immigrants own restaurants in a wide variety of cuisines, with many of them located near Cal Poly. For some owners, they provide a taste of their own culture, such as Alma Pineda and Anselmo Alarcom, who bring the flavor of Mexico to La Botana 805. For others like Leo and Ino Garcia, they learned from the ground up, eventually landing in the BBQ business and creating G. Brothers Smokehouse.  Both partnerships originated from Mexico, yet they impact the community of SLO in their own, unique ways.</p>
+
+        <p>The community aspect Ino and Leo love showed through their business ventures as they have expanded to providing food for SLO in a variety of ways. They often work with Cal Poly, the local hospitals, the California Men’s Colony and Cal Fire through catering. They also have food trucks located at Cal Poly four days a week and this is without mentioning their kettle corn business they have as well.</p>
+
+        <blockquote>"Think different," Leo Garcia said.</blockquote>
+
+        <p>With the inception of their BBQ business, kettle corn came along with it. Although Leo and Ino had to build their way up in the U.S after moving from Mexico, Leo believes that success only lies in the capability of your mindset. For the brothers, they used this belief system to create a successful business that never relied on one thing. G Brothers Kettle Corn can be found at local grocery stores in San Luis Obispo and is a key attraction at the downtown farmer’s market every Thursday, showing that community is everything for Leo and Ino.</p>
+
+        <p>In recent times, the U.S. Immigration and Customs Enforcement has been consistently headlining news publications. With many immigrants getting deported, a chilling effect has fallen on communities in the country. The impact ICE has had doesn’t just stop at deportations, it creates fear for many immigrants, which affects not just the individuals but also businesses that rely on them as customers </p>
+
+        <p>At La Botana 805, a Mexican restaurant on Santa Rosa Street in SLO, owners Alma and Anselmo don’t feel as scared as others do, but have noticed a direct impact on their business.</p>
+
+        <blockquote>“We have a lot of Latinos come in, and we had a lot of construction workers who weren’t coming in anymore,”  said Araceli Alarcom, the daughter of Alma and Anselmo. “It’s affected us too because those are frequent customers during lunchtime, and it’s understandable why they did it.”</blockquote>
+
+        <p>Immigrant-owned businesses in SLO not only provide a variety of ethnic foods for locals, tourists and students to enjoy, but also play an integral role in the community as a whole and in smaller cultural communities. Through different journeys and places of origin, San Luis Obispo brings these businesses together with the same goal: to succeed as a restaurant, with challenges faced along the way</p>
+    </section>
+
+    <!-- ============================================
+         PARALLAX DIVIDER
+         - Change the background image in style.css
+         - Look for ".parallax-1"
+         ============================================ -->
+    <div class="parallax-divider parallax-1"></div>
+
+    <!-- ============================================
+         PHOTOS SECTION: Slideshow gallery
+         - Add/remove <div class="slide"> blocks for each photo
+         - Update the img src and alt text for each photo
+         - The caption text appears below each photo
+         ============================================ -->
+    <section id="photos" class="section">
+        <h2>G Brothers</h2>
+        <p class="section-intro">Leo and Ino Garcia founded G Brothers Smokehouse in 2009, choosing BBQ because of the togetherness the cuisine brings to people. The community aspect Ino and Leo love showed through their business ventures as they have expanded to providing food for SLO in a variety of ways.</p>
+        <div class="slideshow">
+            <div class="slide active">
+                <img src="img/leo1.jpg" alt="Leo Garcia closes the restaurant for the day that he and his brother, Ino, bought 17 years ago">
+                <p class="caption">Leo Garcia closes the restaurant for the day that he and his brother, Ino, bought 17 years ago.</p>
+            </div>
+            <div class="slide">
+                <img src="img/smoker2.jpg" alt="To prepare for the next day, Leo starts the smoking process early to ensure the meat has enough time to reach the right">
+                <p class="caption">To prepare for the next day, Leo starts the smoking process early to ensure the meat has enough time to reach the right tenderness.</p>
+            </div>
+            <div class="slide">
+                <img src="img/pork3.jpg" alt="Leo checks the tenderness of the pork in the smoker. He notes it still needs time, but should be ready soon">
+                <p class="caption">Leo checks the tenderness of the pork in the smoker. He notes it still needs time, but should be ready soon.</p>
+            </div>
+            <div class="slide">
+                <img src="img/farmers1.jpg" alt="San Luis Obispo residents enter and exit the edge of farmer’s market on a Thursday evening, where G Brothers sells kettle corn every week">
+                <p class="caption">San Luis Obispo residents enter and exit the edge of farmer’s market on a Thursday evening, where G Brothers sells kettle corn every week</p>
+            </div>
+            <div class="slide">
+                <img src="img/kettle6.jpg" alt="Leo Garcia and his son serve kettle corn to customers while they make conversation. Leo says he enjoys the familiarity and community that come with farmer’s market">
+                <p class="caption">Leo Garcia and his son serve kettle corn to customers while they make conversation. Leo says he enjoys the familiarity and community that come with farmer’s market.</p>
+            </div>
+            <div class="slide">
+                <img src="img/ino7.jpg" alt="G Brothers makes sure to have two stands set up on each side of farmer’s market. Leo and Ino are always on the same page while running their multi-faceted business">
+                <p class="caption">G Brothers makes sure to have two stands set up on each side of farmer’s market. Leo and Ino are always on the same page while running their multi-faceted business.</p>
+            </div>
+        </div>
+        <div class="slide-controls">
+            <button onclick="changeSlide(-1)">&#9664; Prev</button>
+            <span class="slide-counter">
+                <span id="current-slide">1</span> / <span id="total-slides">3</span>
+            </span>
+            <button onclick="changeSlide(1)">Next &#9654;</button>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PARALLAX DIVIDER
+         - Change the background image in style.css
+         - Look for ".parallax-2"
+         ============================================ -->
+    <div class="parallax-divider parallax-2"></div>
+
+    <!-- ============================================
+         AUDIO SECTION: Clickable speaker images
+         - For each speaker you need TWO image files:
+             img/rollover/1.gif  (animated, shown by default)
+             img/rollover/1.jpg  (still, shown on hover)
+         - Update the audio src to your mp3 files
+         - Update the alt text and label to the speaker's name
+         - Click image to play | Double-click to pause
+         - Only one clip will play at a time
+         ============================================ -->
+    <section id="audio" class="section alt-bg">
+        <h2>Home Dish</h2>
+        <p class="section-intro">Click on the images to hear some locals' favorite dishes that remind them of their family heritage.</p>
+
+        <!-- Hidden audio elements — triggered by clicking the images below -->
+        <audio id="audio_1"><source src="audio/ari.mp3" type="audio/mpeg"></audio>
+        <audio id="audio_2"><source src="audio/Keane.mp3" type="audio/mpeg"></audio>
+        <audio id="audio_3"><source src="audio/erica.mp3" type="audio/mpeg"></audio>
+
+        <div class="audio-board">
+            <div class="audio-speaker">
+                <img src="img/arigif1.gif" class="rollover" alt="Ari Maksoudian"
+                    onmouseover="this.src='img/ari.jpg'"
+                    onmouseout="this.src='img/arigif1.gif'"
+                    onclick="document.getElementById('audio_1').play(); return false;"
+                    ondblclick="document.getElementById('audio_1').pause(); return false;">
+                <p class="audio-label">Ari Maksoudian</p>
+            </div>
+            <div class="audio-speaker">
+                <img src="img/keanegif1.gif" class="rollover" alt="Keane Wong"
+                    onmouseover="this.src='img/keane.jpg'"
+                    onmouseout="this.src='img/keanegif1.gif'"
+                    onclick="document.getElementById('audio_2').play(); return false;"
+                    ondblclick="document.getElementById('audio_2').pause(); return false;">
+                <p class="audio-label">Keane Wong</p>
+            </div>
+            <div class="audio-speaker">
+                <img src="img/ericagif.gif" class="rollover" alt="Erica Lopeman"
+                    onmouseover="this.src='img/erica.jpg'"
+                    onmouseout="this.src='img/ericagif.gif'"
+                    onclick="document.getElementById('audio_3').play(); return false;"
+                    ondblclick="document.getElementById('audio_3').pause(); return false;">
+                <p class="audio-label">Erica Lopeman</p>
+            </div>
+        </div>
+        <p class="audio-instructions">Click an image to play &nbsp;|&nbsp; Double-click to pause</p>
+    </section>
+
+    <!-- ============================================
+         PARALLAX DIVIDER
+         - Change the background image in style.css
+         - Look for ".parallax-3"
+         ============================================ -->
+    <div class="parallax-divider parallax-3"></div>
+
+    <!-- ============================================
+         VIDEO SECTION: Embedded video player
+         - Update src to your video file path
+         - Update poster to a thumbnail image
+         ============================================ -->
+    <section id="video" class="section">
+        <h2>Kumi Ko</h2>
+        <p class="section-intro">Meet Rene Gonzalez Jr., manager and owner's son of local japanese restaurant Kumi Ko. Rene and his family have owned Kumi Ko since 2017 after moving from Mexico and working their way up while calling SLO their new home.</p>
+        <div class="video-wrapper">
+            <video controls poster="img/poster1.JPG" preload="none" alt="Kumi Ko sushi bar">
+                <source src="video/kumiko.mp4" type="video/mp4">
+                <track kind="captions" src="video/captions1.vtt" srclang="en" label="English">
+                Your browser does not support video.
+            </video>
+            <p class="caption">Rene Gonzalez Jr. tells his perspective on managing a local restaurant as an immigrant.</p>
+        </div>
+    </section>
+
+    <!-- ============================================
+         INFOGRAPHIC SECTION (OPTIONAL)
+         - To use: delete the comment tags surrounding the section
+           below (the standalone lines that read: less-than !dash-dash
+           and dash-dash greater-than)
+         - Paste your embed code (Datawrapper, Flourish,
+           Infogram, etc.) where indicated
+         - To skip: leave this section as-is
+         ============================================ -->
+
+    
+    <section id="infographic" class="section alt-bg">
+        <h2>Immigrants in the Workforce</h2>
+        <p class="section-intro">Immigrants are heavily involved in the U.S. food industry as employees and entrepreneurs.</p>
+        <div class="infographic-wrapper">
+
+            <div style="position: relative; width: 100%; height: 0px; padding: 262.71% 0px 0px; overflow: hidden; will-change: transform;"><iframe loading="lazy" src="https://e.infogram.com/63d35fe6-3dd0-4c79-8a29-7e2e5f6d5e3d?src=embed&amp;embed_type=responsive_iframe" title="Immigrant Business Statistics" allowfullscreen="" allow="fullscreen" style="position: absolute; width: 100%; height: 100%; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; padding: 0px; margin: 0px;"></iframe></div><div style="padding: 8px 0px; font-family: Arial; font-size: 13px; line-height: 15px; text-align: center; border-top: 1px solid rgb(218, 218, 218); margin: 0px 30px;"><a href="https://infogram.com/immigrant-business-statistics-1hxj48mj5rl052v" target="_blank" style="color: rgb(152, 152, 152); text-decoration: none;">Immigrants in the Workforce</a><br><a href="https://infogram.com" target="_blank" rel="nofollow" style="color: rgb(152, 152, 152); text-decoration: none;">Infogram</a></div>
+
+        </div>
+        <h2>Where in SLO?</h2>
+        <iframe src="https://uploads.knightlab.com/storymapjs/8dde03dfaca26f89312d2e17d0a8668c/immigrant-owned-restaurants-in-san-luis-obispo/index.html" frameborder="0" width="100%" height="800"></iframe>
+    </section>
+    
+
+    <!-- ============================================
+         FOOTER: Credits and contact info
+         - Edit your name, date, and email below
+         ============================================ -->
+    <footer id="footer">
+        <p>SLO World Table | By Colby Love | May 2026</p>
+        <p><a href="mailto:colbyryanlove@gmail.com">colbyryanlove@gmail.com</a></p>
+    </footer>
+
+    <!-- ============================================
+         BACK TO TOP BUTTON
+         - Appears automatically after scrolling down
+         - No changes needed here
+         ============================================ -->
+    <button id="back-to-top" title="Back to top">&#8593; Top</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
