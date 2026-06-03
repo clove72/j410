@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SLO World Table</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#5b7e3c;--gold:#ffd65a;--dark:#1c1c1c;--charcoal:#2a2a2a;
+  --white:#fff;--offwhite:#f7f5f0;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#fff;color:#1c1c1c;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between;transition:background 0.4s,box-shadow 0.4s}
+nav.scrolled{background:#ea5252;box-shadow:0 2px 12px rgba(0,0,0,0.2)}
+nav.scrolled .nav-logo{opacity:1}
+.nav-logo{opacity:0;transition:opacity 0.4s}
+.nav-logo img{height:40px;width:auto;display:block}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{color:#fff;text-decoration:none;font-size:0.85rem;font-family:'Inter',sans-serif;letter-spacing:0.04em;opacity:0.9;transition:opacity 0.2s}
+.nav-links a:hover{opacity:1;color:var(--gold)}
+
+/* HERO */
+#hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://clove72.github.io/j410/img/hero.jpg') center/cover no-repeat;filter:brightness(0.45)}
+.hero-content{position:relative;z-index:2;max-width:820px;padding:0 2rem}
+.hero-content h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:900;color:#fff;line-height:1.15;margin-bottom:1.2rem;opacity:0;transform:translateY(20px);animation:fadeUp 1s 0.3s forwards}
+.hero-content .deck{font-size:1.15rem;color:rgba(255,255,255,0.85);margin-bottom:1rem;opacity:0;transform:translateY(20px);animation:fadeUp 1s 0.7s forwards}
+.hero-content .byline{font-size:0.8rem;color:rgba(255,255,255,0.55);letter-spacing:0.08em;text-transform:uppercase;opacity:0;animation:fadeUp 1s 1s forwards}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;animation:fadeUp 1s 1.4s forwards}
+.scroll-hint span{font-size:0.7rem;color:rgba(255,255,255,0.5);letter-spacing:0.1em;text-transform:uppercase}
+.scroll-arrow{width:20px;height:20px;border-right:2px solid rgba(255,255,255,0.4);border-bottom:2px solid rgba(255,255,255,0.4);transform:rotate(45deg);animation:bounce 1.5s infinite}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(5px)}}
+
+/* STORY TEXT */
+#story{max-width:720px;margin:0 auto;padding:5rem 2rem}
+.story-p{font-size:1.1rem;line-height:1.85;color:#222;margin-bottom:1.6rem;opacity:0;transform:translateY(24px);transition:opacity 0.7s,transform 0.7s}
+.story-p.visible{opacity:1;transform:translateY(0)}
+.pull-quote{background:var(--green);color:#fff;padding:2rem 2.5rem;margin:2.5rem 0;font-family:'Playfair Display',serif;font-size:1.5rem;font-style:italic;line-height:1.4;box-shadow:8px 8px 0 var(--gold);opacity:0;transform:translateY(24px);transition:opacity 0.7s,transform 0.7s}
+.pull-quote.visible{opacity:1;transform:translateY(0)}
+.ice-note{background:#f0ece4;border-left:4px solid var(--gold);padding:1.5rem 1.8rem;margin:2rem 0;border-radius:0 4px 4px 0}
+
+/* SECTION DIVIDER */
+.parallax{height:280px;background-attachment:fixed;background-size:cover;background-position:center}
+.p1{background-image:url('https://clove72.github.io/j410/img/bbqtexture.jpg')}
+.p2{background-image:url('https://clove72.github.io/j410/img/soto.jpg')}
+.p3{background-image:url('https://clove72.github.io/j410/img/doll1.JPG')}
+
+/* SECTION HEADERS */
+.section-header{max-width:900px;margin:0 auto;padding:3.5rem 2rem 1.5rem}
+.section-header h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--green);border-bottom:3px solid var(--gold);display:inline-block;padding-bottom:6px;margin-bottom:0.75rem}
+.section-header p{font-size:1rem;color:#444;max-width:620px;line-height:1.7}
+
+/* G BROTHERS — OPTION B: contained card + blurred bg */
+#gbrothers{background:var(--offwhite);padding:4rem 0}
+.photo-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:580px;overflow:hidden;background:var(--offwhite)}
+.photo-blur-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(0.35);transition:background-image 0.6s;z-index:0}
+.photo-card{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%;max-width:740px;padding:0 2rem}
+.photo-card img{width:100%;max-height:480px;object-fit:cover;display:block;border:3px solid rgba(255,255,255,0.08)}
+.photo-caption{background:rgba(91,126,60,0.92);color:#fff;font-size:0.88rem;padding:10px 16px;width:100%;line-height:1.5}
+.photo-nav{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-top:1.5rem}
+.photo-nav button{background:transparent;border:1.5px solid rgba(255,213,90,0.6);color:var(--gold);padding:8px 22px;font-family:'Inter',sans-serif;font-size:0.85rem;cursor:pointer;letter-spacing:0.05em;transition:all 0.2s}
+.photo-nav button:hover{background:var(--gold);color:var(--dark)}
+.photo-counter{color:rgba(255,255,255,0.5);font-size:0.85rem;min-width:50px;text-align:center}
+.g-section-header{max-width:900px;margin:0 auto;padding:3rem 2rem 2rem;color:var(--dark)}
+.g-section-header h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--green);border-bottom:3px solid var(--gold);display:inline-block;padding-bottom:6px;margin-bottom:0.75rem}
+.g-section-header p{color:#444;max-width:620px;line-height:1.7}
+.photo-blur-bg{display:none}
+.photo-nav button{background:transparent;border:1.5px solid rgba(91,126,60,0.5);color:var(--green);padding:8px 22px;font-family:'Inter',sans-serif;font-size:0.85rem;cursor:pointer;letter-spacing:0.05em;transition:all 0.2s}
+.photo-nav button:hover{background:var(--green);color:#fff}
+.photo-counter{color:#888;font-size:0.85rem;min-width:50px;text-align:center}
+.photo-caption{background:rgba(91,126,60,0.88);color:#fff;font-size:0.88rem;padding:10px 16px;width:100%;line-height:1.5}
+.photo-card img{cursor:zoom-in}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:2000;align-items:center;justify-content:center;flex-direction:column;padding:2rem}
+.lightbox.open{display:flex}
+.lightbox-img{max-width:90vw;max-height:75vh;object-fit:contain;display:block}
+.lightbox-caption{color:rgba(255,255,255,0.8);font-size:0.88rem;margin-top:0.75rem;max-width:700px;text-align:center;line-height:1.5}
+.lightbox-close{position:fixed;top:1.2rem;right:1.5rem;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;line-height:1;opacity:0.7;transition:opacity 0.2s}
+.lightbox-close:hover{opacity:1}
+.lightbox-prev,.lightbox-next{position:fixed;top:50%;transform:translateY(-50%);background:none;border:1.5px solid rgba(255,255,255,0.3);color:#fff;font-size:1.2rem;padding:10px 16px;cursor:pointer;transition:background 0.2s}
+.lightbox-prev{left:1.2rem}
+.lightbox-next{right:1.2rem}
+.lightbox-prev:hover,.lightbox-next:hover{background:rgba(255,255,255,0.1)}
+
+/* HOME DISH — AUDIO */
+#homedish{background:var(--offwhite);padding:4rem 0}
+.audio-grid{max-width:900px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.audio-card{background:#fff;border:1px solid #e0dbd0;border-radius:4px;overflow:hidden;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s}
+.audio-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.1)}
+.audio-card.playing{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
+.audio-card-img{width:100%;aspect-ratio:1;object-fit:cover;display:block;transition:filter 0.3s}
+.audio-card.playing .audio-card-img{filter:brightness(0.85)}
+.audio-card-body{padding:1rem}
+.audio-card-name{font-weight:600;font-size:0.95rem;margin-bottom:4px}
+.audio-waveform{display:flex;align-items:center;gap:3px;height:24px;margin:8px 0}
+.waveform-bar{width:4px;border-radius:2px;background:var(--green);opacity:0.3;transition:height 0.1s}
+.audio-card.playing .waveform-bar{animation:wave 0.8s infinite alternate}
+.waveform-bar:nth-child(2){animation-delay:0.1s}
+.waveform-bar:nth-child(3){animation-delay:0.2s}
+.waveform-bar:nth-child(4){animation-delay:0.15s}
+.waveform-bar:nth-child(5){animation-delay:0.05s}
+.waveform-bar:nth-child(6){animation-delay:0.25s}
+.waveform-bar:nth-child(7){animation-delay:0.12s}
+@keyframes wave{from{height:4px;opacity:0.3}to{height:20px;opacity:1}}
+.audio-status{font-size:0.78rem;color:var(--green);font-weight:500;min-height:1em}
+.audio-hint{text-align:center;font-size:0.8rem;color:#888;margin-top:1.5rem}
+
+/* KUMI KO */
+#kumiko{background:var(--offwhite);padding:4rem 0;text-align:left}
+.theater-header{max-width:760px;margin:0 auto;padding:0 2rem 2rem}
+.theater-header h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--green);border-bottom:3px solid var(--gold);display:inline-block;padding-bottom:6px;margin-bottom:0.75rem}
+.theater-header p{color:#444;line-height:1.7;max-width:620px}
+.theater-frame{max-width:760px;margin:0 auto;padding:0 2rem}
+.theater-frame video{width:100%;display:block;background:#000}
+.theater-caption{color:#666;font-size:0.83rem;margin-top:0;font-style:italic;background:#e8e4dc;padding:8px 12px}
+
+/* INFOGRAPHIC — SCROLLYTELLING */
+#data{background:var(--offwhite);padding:0}
+.scroll-story{display:flex;align-items:flex-start;max-width:1000px;margin:0 auto;padding:0 2rem}
+.scroll-text{flex:0 0 340px;padding:0 2rem 0 0}
+.scroll-step{min-height:60vh;display:flex;flex-direction:column;justify-content:center;padding:3rem 0;opacity:0.25;transition:opacity 0.4s}
+.scroll-step.active{opacity:1}
+.scroll-step h3{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--green);margin-bottom:0.75rem;line-height:1.3}
+.scroll-step p{font-size:0.95rem;line-height:1.75;color:#333}
+.scroll-step .source{font-size:0.72rem;color:#999;margin-top:0.75rem}
+.scroll-graphic{flex:1;position:sticky;top:120px;height:500px;display:flex;align-items:center;justify-content:center}
+.viz-panel{width:100%;background:#fff;border:1px solid #e0dbd0;border-radius:4px;padding:2rem;min-height:400px;display:flex;flex-direction:column;justify-content:center}
+.viz-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:1.5rem;text-align:center;min-height:2.5em}
+.big-stat{font-family:'Playfair Display',serif;font-size:4rem;font-weight:900;color:var(--green);text-align:center;line-height:1}
+.big-stat-label{text-align:center;font-size:0.85rem;color:#666;margin-top:0.5rem;margin-bottom:1.5rem}
+.bar-row{margin-bottom:1rem;opacity:0;transform:translateX(-8px);transition:opacity 0.5s,transform 0.5s}
+.bar-row.show{opacity:1;transform:translateX(0)}
+.bar-label{display:flex;justify-content:space-between;font-size:0.8rem;color:#444;margin-bottom:4px}
+.bar-label span:last-child{font-weight:600;color:var(--green)}
+.bar-track{height:10px;background:#e8e4dc;border-radius:5px;overflow:hidden}
+.bar-fill{height:100%;border-radius:5px;width:0;transition:width 0.8s cubic-bezier(0.4,0,0.2,1)}
+.bar-fill.green{background:var(--green)}
+.bar-fill.gold{background:var(--gold)}
+.bar-fill.light{background:#a8c47a}
+.closing-stat{text-align:center;margin-top:1.5rem;padding-top:1.5rem;border-top:2px solid var(--gold);opacity:0;transition:opacity 0.6s 0.4s}
+.closing-stat.show{opacity:1}
+.closing-big{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--green);line-height:1.2}
+.closing-sub{font-size:0.8rem;color:#666;margin-top:4px}
+
+/* STORYMAP */
+#map{padding:4rem 0}
+.map-inner{max-width:940px;margin:0 auto;padding:0 2rem}
+.restaurant-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:2rem}
+.r-card{background:#fff;border:1px solid #e0dbd0;border-radius:4px;padding:1.2rem;cursor:pointer;transition:border-color 0.2s,box-shadow 0.2s}
+.r-card:hover{border-color:var(--green);box-shadow:0 4px 16px rgba(91,126,60,0.12)}
+.r-card-cuisine{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--green);font-weight:600;margin-bottom:4px}
+.r-card-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;margin-bottom:6px}
+.r-card-quote{font-size:0.83rem;color:#555;font-style:italic;line-height:1.5}
+.map-prompt{background:var(--dark);color:#fff;padding:1rem 1.5rem;border-radius:4px 4px 0 0;display:flex;align-items:center;justify-content:between;gap:1rem}
+.map-prompt-text{flex:1;font-size:0.9rem;color:rgba(255,255,255,0.8)}
+.map-prompt .pulse{display:inline-block;width:10px;height:10px;background:var(--gold);border-radius:50%;margin-right:8px;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+.storymap-frame{width:100%;height:540px;border:none;display:block}
+
+/* FOOTER */
+footer{background:var(--green);color:rgba(255,255,255,0.7);text-align:center;padding:2.5rem 1rem;font-size:0.85rem;line-height:2}
+footer a{color:var(--gold);text-decoration:none}
+
+/* SCROLL ANIMATIONS */
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.6s,transform 0.6s}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* ── HAMBURGER MENU ── */
+.hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:6px;z-index:1100}
+.hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:transform 0.3s,opacity 0.3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:56px;left:0;right:0;background:#ea5252;z-index:999;flex-direction:column;padding:0.5rem 0;box-shadow:0 4px 12px rgba(0,0,0,0.2)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:#fff;text-decoration:none;font-family:'Inter',sans-serif;font-size:1rem;padding:0.85rem 2rem;border-bottom:1px solid rgba(255,255,255,0.1);letter-spacing:0.04em}
+.mobile-menu a:last-child{border-bottom:none}
+.mobile-menu a:active{background:rgba(255,255,255,0.1)}
+
+@media(max-width:768px){
+  /* Parallax fix for iOS */
+  .parallax{background-attachment:scroll}
+
+  /* Nav: hide links, show hamburger */
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  nav{background:rgba(0,0,0,0.5);backdrop-filter:blur(6px)}
+  nav.scrolled{background:#ea5252}
+
+  /* Hero */
+  .hero-content{padding:0 1.2rem}
+  .hero-content h1{font-size:clamp(1.6rem,7vw,2.6rem)}
+  .hero-content .deck{font-size:1rem}
+
+  /* Story */
+  #story{padding:3rem 1.2rem}
+  .story-p{font-size:1rem}
+  .pull-quote{font-size:1.15rem;padding:1.5rem 1.5rem;box-shadow:5px 5px 0 var(--gold)}
+
+  /* Section headers */
+  .section-header{padding:2.5rem 1.2rem 1rem}
+  .g-section-header{padding:2rem 1.2rem 1.5rem}
+  .theater-header{padding:0 1.2rem 1.5rem}
+
+  /* Photo gallery */
+  .photo-stage{min-height:auto}
+  .photo-card{padding:0 1.2rem}
+  .photo-card img{max-height:320px}
+  .photo-nav{gap:1rem;padding:0 1rem}
+  .photo-nav button{padding:10px 18px;font-size:0.9rem;min-height:44px}
+
+  /* Audio cards */
+  .audio-grid{padding:0 1.2rem;grid-template-columns:1fr}
+  .audio-card-img{aspect-ratio:16/9}
+  .audio-hint{display:none} /* hover hint irrelevant on touch */
+
+  /* Video */
+  .theater-frame{padding:0 1.2rem}
+
+  /* DATA / SCROLLYTELLING — stack vertically on mobile */
+  .scroll-story{flex-direction:column;padding:0 1.2rem}
+  .scroll-text{flex:none;width:100%}
+  .scroll-graphic{position:relative;top:0;height:auto;margin-bottom:2rem;width:100%}
+  .scroll-step{min-height:auto;padding:2rem 0;opacity:1} /* always visible on mobile */
+  .scroll-step.active{opacity:1}
+  .viz-panel{padding:1.5rem 1rem;min-height:auto}
+  .big-stat{font-size:3rem}
+
+  /* Make data section work as tap-through on mobile */
+  .mobile-data-nav{display:flex;justify-content:center;align-items:center;gap:1rem;margin:1rem 0 0.5rem;padding:0 1.2rem}
+  .mobile-data-nav button{background:transparent;border:1.5px solid var(--green);color:var(--green);padding:8px 20px;font-family:'Inter',sans-serif;font-size:0.85rem;cursor:pointer;min-height:44px;border-radius:2px;transition:all 0.2s}
+  .mobile-data-nav button:active{background:var(--green);color:#fff}
+  .mobile-data-counter{color:#888;font-size:0.85rem;min-width:50px;text-align:center}
+  /* Hide individual scroll steps on mobile, show only chart */
+  #data .scroll-text{display:none}
+  #data .scroll-graphic{width:100%}
+
+  /* Storymap */
+  .map-inner{padding:0 1.2rem}
+  .storymap-frame{height:420px}
+  .restaurant-cards{grid-template-columns:1fr}
+
+  /* Lightbox touch targets */
+  .lightbox-prev{left:0.5rem;padding:12px 14px;min-height:44px}
+  .lightbox-next{right:0.5rem;padding:12px 14px;min-height:44px}
+  .lightbox-close{top:0.8rem;right:1rem;font-size:2.4rem;min-height:44px;min-width:44px;display:flex;align-items:center;justify-content:center}
+  .lightbox-img{max-width:95vw;max-height:65vh}
+
+  /* Footer */
+  footer{font-size:0.8rem}
+}
+
+@media(max-width:480px){
+  .hero-content h1{font-size:1.6rem}
+  .section-header h2,.g-section-header h2,.theater-header h2{font-size:1.6rem}
+  .pull-quote{font-size:1rem}
+  .photo-card img{max-height:260px}
+  .storymap-frame{height:360px}
+  .big-stat{font-size:2.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightboxOutside(event)">
+  <button class="lightbox-close" onclick="closeLightbox()">&#x2715;</button>
+  <button class="lightbox-prev" onclick="lightboxNav(-1)">&#9664;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <p class="lightbox-caption" id="lightboxCaption"></p>
+  <button class="lightbox-next" onclick="lightboxNav(1)">&#9654;</button>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo"><img src="https://clove72.github.io/j410/img/logo3.png" alt="SLO World Table"></div>
+  <ul class="nav-links">
+    <li><a href="#story">Story</a></li>
+    <li><a href="#gbrothers">G Brothers</a></li>
+    <li><a href="#homedish">Home Dish</a></li>
+    <li><a href="#kumiko">Kumi Ko</a></li>
+    <li><a href="#data">Data</a></li>
+    <li><a href="#map">Map</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Open menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#story" onclick="closeMenu()">Story</a>
+  <a href="#gbrothers" onclick="closeMenu()">G Brothers</a>
+  <a href="#homedish" onclick="closeMenu()">Home Dish</a>
+  <a href="#kumiko" onclick="closeMenu()">Kumi Ko</a>
+  <a href="#data" onclick="closeMenu()">Data</a>
+  <a href="#map" onclick="closeMenu()">Map</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1>The impact of immigrant-owned restaurants in San Luis Obispo</h1>
+    <p class="deck">San Luis Obispo is home to many different ethnic restaurants. Immigrants from all over the world have found their way to SLO, each with their own story and style.</p>
+    <p class="byline">By Colby Love &nbsp;|&nbsp; May 13, 2026</p>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-arrow"></div></div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <p class="story-p">All across San Luis Obispo, immigrants own restaurants in a wide variety of cuisines, with many of them located near Cal Poly. For some owners, they provide a taste of their own culture, such as Alma Pineda and Anselmo Alarcom, who bring the flavor of Mexico to La Botana 805. For others like Leo and Ino Garcia, they learned from the ground up, eventually landing in the BBQ business and creating G. Brothers Smokehouse.</p>
+  <p class="story-p">The community aspect Ino and Leo love showed through their business ventures as they have expanded to providing food for SLO in a variety of ways. They often work with Cal Poly, the local hospitals, the California Men's Colony and Cal Fire through catering. They also have food trucks located at Cal Poly four days a week — and this is without mentioning their kettle corn business.</p>
+  <div class="pull-quote">"Think different." — Leo Garcia</div>
+  <p class="story-p">With the inception of their BBQ business, kettle corn came along with it. Although Leo and Ino had to build their way up in the U.S. after moving from Mexico, Leo believes that success only lies in the capability of your mindset. G Brothers Kettle Corn can be found at local grocery stores and is a key attraction at the downtown farmer's market every Thursday.</p>
+  <div class="ice-note story-p">
+    <p style="font-size:1.05rem;line-height:1.8">In recent times, U.S. Immigration and Customs Enforcement has been consistently headlining news publications. With many immigrants getting deported, a chilling effect has fallen on communities in the country — affecting not just individuals, but businesses that rely on them as customers.</p>
+  </div>
+  <p class="story-p">At La Botana 805 on Santa Rosa Street, owners Alma and Anselmo don't feel as scared as others do, but have noticed a direct impact on their business.</p>
+  <div class="pull-quote">"We have a lot of Latinos come in, and we had a lot of construction workers who weren't coming in anymore. It's affected us too because those are frequent customers during lunchtime, and it's understandable why they did it." — Araceli Alarcom</div>
+  <p class="story-p">Immigrant-owned businesses in SLO not only provide a variety of ethnic foods for locals, tourists and students to enjoy, but also play an integral role in the community as a whole. Through different journeys and places of origin, San Luis Obispo brings these businesses together with the same goal: to succeed, with challenges faced along the way.</p>
+</section>
+
+<!-- PARALLAX 1 -->
+<div class="parallax p1"></div>
+
+<!-- G BROTHERS -->
+<section id="gbrothers" style="background:var(--offwhite)">
+  <div class="g-section-header fade-in">
+    <h2>G Brothers</h2>
+    <p>Leo and Ino Garcia founded G Brothers Smokehouse in 2009, choosing BBQ because of the togetherness the cuisine brings to people.</p>
+  </div>
+  <div class="photo-stage">
+    <div class="photo-blur-bg" id="blurBg"></div>
+    <div class="photo-card">
+      <img id="mainPhoto" src="" alt="" onclick="openLightbox(gIdx)">
+      <p class="photo-caption" id="mainCaption"></p>
+    </div>
+  </div>
+  <div class="photo-nav">
+    <button onclick="gPrev()">&#9664; Prev</button>
+    <span class="photo-counter" id="gCounter">1 / 6</span>
+    <button onclick="gNext()">Next &#9654;</button>
+  </div>
+  <div style="height:2rem;background:var(--offwhite)"></div>
+</section>
+
+<!-- PARALLAX 2 -->
+<div class="parallax p2"></div>
+
+<!-- HOME DISH -->
+<section id="homedish">
+  <div class="section-header fade-in">
+    <h2>Home Dish</h2>
+    <p>Click on a portrait to hear some locals' favorite dishes that remind them of their family heritage.</p>
+  </div>
+  <div class="audio-grid">
+    <div class="audio-card" id="card1" onclick="playAudio(1)">
+      <img class="audio-card-img" id="img1" src="https://clove72.github.io/j410/img/arigif1.gif" alt="Ari Maksoudian"
+        onmouseover="this.src='https://clove72.github.io/j410/img/ari.jpg'"
+        onmouseout="if(!document.getElementById('card1').classList.contains('playing')) this.src='https://clove72.github.io/j410/img/arigif1.gif'"
+        ondblclick="document.getElementById('aud1').pause(); document.getElementById('card1').classList.remove('playing'); document.getElementById('status1').textContent='Click to play'; this.src='https://clove72.github.io/j410/img/arigif1.gif'; return false;">
+      <div class="audio-card-body">
+        <div class="audio-card-name">Ari Maksoudian</div>
+        <div class="audio-waveform">
+          <div class="waveform-bar" style="height:8px"></div>
+          <div class="waveform-bar" style="height:14px"></div>
+          <div class="waveform-bar" style="height:10px"></div>
+          <div class="waveform-bar" style="height:18px"></div>
+          <div class="waveform-bar" style="height:8px"></div>
+          <div class="waveform-bar" style="height:12px"></div>
+          <div class="waveform-bar" style="height:16px"></div>
+        </div>
+        <div class="audio-status" id="status1">Click to play</div>
+      </div>
+    </div>
+    <div class="audio-card" id="card2" onclick="playAudio(2)">
+      <img class="audio-card-img" id="img2" src="https://clove72.github.io/j410/img/keanegif1.gif" alt="Keane Wong"
+        onmouseover="this.src='https://clove72.github.io/j410/img/keane.jpg'"
+        onmouseout="if(!document.getElementById('card2').classList.contains('playing')) this.src='https://clove72.github.io/j410/img/keanegif1.gif'"
+        ondblclick="document.getElementById('aud2').pause(); document.getElementById('card2').classList.remove('playing'); document.getElementById('status2').textContent='Click to play'; this.src='https://clove72.github.io/j410/img/keanegif1.gif'; return false;">
+      <div class="audio-card-body">
+        <div class="audio-card-name">Keane Wong</div>
+        <div class="audio-waveform">
+          <div class="waveform-bar" style="height:12px"></div>
+          <div class="waveform-bar" style="height:8px"></div>
+          <div class="waveform-bar" style="height:16px"></div>
+          <div class="waveform-bar" style="height:10px"></div>
+          <div class="waveform-bar" style="height:18px"></div>
+          <div class="waveform-bar" style="height:6px"></div>
+          <div class="waveform-bar" style="height:14px"></div>
+        </div>
+        <div class="audio-status" id="status2">Click to play</div>
+      </div>
+    </div>
+    <div class="audio-card" id="card3" onclick="playAudio(3)">
+      <img class="audio-card-img" id="img3" src="https://clove72.github.io/j410/img/ericagif.gif" alt="Erica Lopeman"
+        onmouseover="this.src='https://clove72.github.io/j410/img/erica.jpg'"
+        onmouseout="if(!document.getElementById('card3').classList.contains('playing')) this.src='https://clove72.github.io/j410/img/ericagif.gif'"
+        ondblclick="document.getElementById('aud3').pause(); document.getElementById('card3').classList.remove('playing'); document.getElementById('status3').textContent='Click to play'; this.src='https://clove72.github.io/j410/img/ericagif.gif'; return false;">
+      <div class="audio-card-body">
+        <div class="audio-card-name">Erica Lopeman</div>
+        <div class="audio-waveform">
+          <div class="waveform-bar" style="height:10px"></div>
+          <div class="waveform-bar" style="height:16px"></div>
+          <div class="waveform-bar" style="height:8px"></div>
+          <div class="waveform-bar" style="height:14px"></div>
+          <div class="waveform-bar" style="height:18px"></div>
+          <div class="waveform-bar" style="height:10px"></div>
+          <div class="waveform-bar" style="height:12px"></div>
+        </div>
+        <div class="audio-status" id="status3">Click to play</div>
+      </div>
+    </div>
+  </div>
+  <p class="audio-hint">Click a portrait to play &nbsp;|&nbsp; Click again to pause</p>
+
+  <audio id="aud1"><source src="https://clove72.github.io/j410/audio/ari.mp3" type="audio/mpeg"></audio>
+  <audio id="aud2"><source src="https://clove72.github.io/j410/audio/Keane.mp3" type="audio/mpeg"></audio>
+  <audio id="aud3"><source src="https://clove72.github.io/j410/audio/erica.mp3" type="audio/mpeg"></audio>
+</section>
+
+<!-- PARALLAX 3 -->
+<div class="parallax p3"></div>
+
+<!-- KUMI KO -->
+<section id="kumiko">
+  <div class="theater-header fade-in">
+    <h2>Kumi Ko</h2>
+    <p>Meet Rene Gonzalez Jr., manager and owner's son of local Japanese restaurant Kumi Ko. Rene and his family have owned Kumi Ko since 2017 after moving from Mexico and working their way up while calling SLO their new home.</p>
+  </div>
+  <div class="theater-frame">
+    <video controls poster="https://clove72.github.io/j410/img/poster1.JPG" preload="none">
+      <source src="https://clove72.github.io/j410/video/kumiko1.mp4" type="video/mp4">
+      <track kind="captions" src="https://clove72.github.io/j410/video/captions1.vtt" srclang="en" label="English">
+    </video>
+    <p class="theater-caption">Rene Gonzalez Jr. tells his perspective on managing a local restaurant as an immigrant.</p>
+  </div>
+</section>
+
+<!-- INFOGRAPHIC SCROLLYTELLING -->
+<section id="data">
+  <div class="section-header fade-in" style="padding-bottom:2rem">
+    <h2>Immigrants in the Workforce</h2>
+    <p>Scroll through to explore how immigrants shape American business and food.</p>
+  </div>
+  <!-- Mobile-only tap stepper -->
+  <div class="mobile-data-nav" id="mobileDataNav">
+    <button onclick="mobileDataPrev()">&#9664; Prev</button>
+    <span class="mobile-data-counter" id="mobileDataCounter">1 / 4</span>
+    <button onclick="mobileDataNext()">Next &#9654;</button>
+  </div>
+  <!-- Mobile-only step description shown above chart -->
+  <div id="mobileStepText" style="display:none;padding:0 1.2rem 1rem;max-width:600px;margin:0 auto"></div>
+  <div class="scroll-story">
+    <div class="scroll-text">
+      <div class="scroll-step active" data-step="0">
+        <h3>More than 1 in 5 business owners are immigrants</h3>
+        <p>Immigrants make up 21% of all business owners in America — higher than their share of the labor force (17%) or the total population (14%).</p>
+        <p class="source">Source: immresearch.org</p>
+      </div>
+      <div class="scroll-step" data-step="1">
+        <h3>On Main Street, that presence grows even stronger</h3>
+        <p>Among small business owners on Main Street, immigrants own 27% of businesses. In restaurants and grocery stores, they own roughly 1 in 3.</p>
+        <p class="source">Source: immresearch.org</p>
+      </div>
+      <div class="scroll-step" data-step="2">
+        <h3>Across the entire food industry, immigrants are everywhere</h3>
+        <p>Between 2019 and 2023, immigrants represented 21% of all U.S. food industry workers — from the farm to the warehouse to the store.</p>
+        <p class="source">Source: immresearch.org</p>
+      </div>
+      <div class="scroll-step" data-step="3">
+        <h3>From the farm to the restaurant, immigrants built the table we all eat from</h3>
+        <p>1 in 3 restaurant owners in the U.S. is an immigrant. In San Luis Obispo, that story plays out every day — at G Brothers, La Botana 805, and Kumi Ko.</p>
+        <p class="source">Source: immresearch.org</p>
+      </div>
+    </div>
+    <div class="scroll-graphic">
+      <div class="viz-panel" id="vizPanel">
+        <div class="viz-title" id="vizTitle">Immigrants as a share of U.S. business owners</div>
+
+        <div class="big-stat" id="bigStat">21%</div>
+        <div class="big-stat-label" id="bigLabel">of all U.S. business owners</div>
+
+        <div id="barsA">
+          <div class="bar-row show" style="transition-delay:0.1s">
+            <div class="bar-label"><span>Business Owners</span><span>21%</span></div>
+            <div class="bar-track"><div class="bar-fill green" style="width:21%"></div></div>
+          </div>
+          <div class="bar-row show" style="transition-delay:0.25s">
+            <div class="bar-label"><span>Labor Force</span><span>17%</span></div>
+            <div class="bar-track"><div class="bar-fill gold" style="width:17%"></div></div>
+          </div>
+          <div class="bar-row show" style="transition-delay:0.4s">
+            <div class="bar-label"><span>Population</span><span>14%</span></div>
+            <div class="bar-track"><div class="bar-fill light" style="width:14%"></div></div>
+          </div>
+        </div>
+
+        <div id="barsB" style="display:none">
+          <div class="bar-row" style="transition-delay:0.1s">
+            <div class="bar-label"><span>Main Street Business Owners</span><span>27%</span></div>
+            <div class="bar-track"><div class="bar-fill green" data-w="27"></div></div>
+          </div>
+          <div class="bar-row" style="transition-delay:0.25s">
+            <div class="bar-label"><span>Restaurant Owners</span><span>34%</span></div>
+            <div class="bar-track"><div class="bar-fill green" data-w="34"></div></div>
+          </div>
+          <div class="bar-row" style="transition-delay:0.4s">
+            <div class="bar-label"><span>Grocery Store Owners</span><span>33%</span></div>
+            <div class="bar-track"><div class="bar-fill gold" data-w="33"></div></div>
+          </div>
+        </div>
+
+        <div id="barsC" style="display:none">
+          <div class="bar-row" style="transition-delay:0.05s">
+            <div class="bar-label"><span>All Food Industry Workers</span><span>21%</span></div>
+            <div class="bar-track"><div class="bar-fill green" data-w="21"></div></div>
+          </div>
+          <div class="bar-row" style="transition-delay:0.15s">
+            <div class="bar-label"><span>Agriculture</span><span>27%</span></div>
+            <div class="bar-track"><div class="bar-fill green" data-w="27"></div></div>
+          </div>
+          <div class="bar-row" style="transition-delay:0.25s">
+            <div class="bar-label"><span>Food Production</span><span>24%</span></div>
+            <div class="bar-track"><div class="bar-fill green" data-w="24"></div></div>
+          </div>
+          <div class="bar-row" style="transition-delay:0.35s">
+            <div class="bar-label"><span>Grocery Wholesalers</span><span>23%</span></div>
+            <div class="bar-track"><div class="bar-fill gold" data-w="23"></div></div>
+          </div>
+          <div class="bar-row" style="transition-delay:0.45s">
+            <div class="bar-label"><span>Transportation</span><span>19%</span></div>
+            <div class="bar-track"><div class="bar-fill light" data-w="19"></div></div>
+          </div>
+          <div class="bar-row" style="transition-delay:0.55s">
+            <div class="bar-label"><span>Food Retail</span><span>16%</span></div>
+            <div class="bar-track"><div class="bar-fill light" data-w="16"></div></div>
+          </div>
+        </div>
+
+        <div id="barsD" style="display:none">
+          <div class="bar-row show">
+            <div class="bar-label"><span>Agriculture</span><span>27%</span></div>
+            <div class="bar-track"><div class="bar-fill green" style="width:27%"></div></div>
+          </div>
+          <div class="bar-row show" style="transition-delay:0.1s">
+            <div class="bar-label"><span>Food Production</span><span>24%</span></div>
+            <div class="bar-track"><div class="bar-fill green" style="width:24%"></div></div>
+          </div>
+          <div class="bar-row show" style="transition-delay:0.2s">
+            <div class="bar-label"><span>Grocery Wholesalers</span><span>23%</span></div>
+            <div class="bar-track"><div class="bar-fill gold" style="width:23%"></div></div>
+          </div>
+          <div class="bar-row show" style="transition-delay:0.3s">
+            <div class="bar-label"><span>Transportation</span><span>19%</span></div>
+            <div class="bar-track"><div class="bar-fill light" style="width:19%"></div></div>
+          </div>
+          <div class="bar-row show" style="transition-delay:0.4s">
+            <div class="bar-label"><span>Food Retail</span><span>16%</span></div>
+            <div class="bar-track"><div class="bar-fill light" style="width:16%"></div></div>
+          </div>
+          <div class="closing-stat show" id="closingStat">
+            <div class="closing-big">1 in 3</div>
+            <div class="closing-sub">restaurant owners in the U.S. is an immigrant</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORYMAP -->
+<section id="map" style="background:var(--offwhite)">
+  <div class="section-header fade-in">
+    <h2>Where in SLO?</h2>
+    <p>Immigrant-owned restaurants are woven into the fabric of San Luis Obispo. Click through each stop to explore the scene.</p>
+  </div>
+  <div class="map-inner">
+    <div class="restaurant-cards">
+      <div class="r-card fade-in" onclick="scrollToMap()">
+        <div class="r-card-cuisine">BBQ</div>
+        <div class="r-card-name">G Brothers Smokehouse</div>
+        <div class="r-card-quote">"Community is everything for Leo and Ino." Find them on the map ↓</div>
+      </div>
+      <div class="r-card fade-in" onclick="scrollToMap()">
+        <div class="r-card-cuisine">Mexican</div>
+        <div class="r-card-name">La Botana 805</div>
+        <div class="r-card-quote">"Bringing the flavor of Mexico to Santa Rosa Street." Find them on the map ↓</div>
+      </div>
+      <div class="r-card fade-in" onclick="scrollToMap()">
+        <div class="r-card-cuisine">Japanese</div>
+        <div class="r-card-name">Kumi Ko</div>
+        <div class="r-card-quote">"Owned by a family that moved from Mexico, now calling SLO home." Find them on the map ↓</div>
+      </div>
+    </div>
+    <div class="map-prompt">
+      <span class="pulse"></span>
+      <span class="map-prompt-text">Click through each stop on the map to explore SLO's immigrant restaurant scene</span>
+    </div>
+    <iframe id="storymap" class="storymap-frame" src="https://uploads.knightlab.com/storymapjs/8dde03dfaca26f89312d2e17d0a8668c/immigrant-owned-restaurants-in-san-luis-obispo/index.html"></iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>SLO World Table &nbsp;|&nbsp; By Colby Love &nbsp;|&nbsp; May 2026</p>
+  <p><a href="mailto:colbyryanlove@gmail.com">colbyryanlove@gmail.com</a></p>
+</footer>
+
+<script>
+const BASE = 'https://clove72.github.io/j410/';
+
+const photos = [
+  {src:'img/leo1.jpg', cap:'Leo Garcia closes the restaurant for the day that he and his brother, Ino, bought 17 years ago.'},
+  {src:'img/smoker2.jpg', cap:'To prepare for the next day, Leo starts the smoking process early to ensure the meat has enough time to reach the right tenderness.'},
+  {src:'img/pork3.jpg', cap:'Leo checks the tenderness of the pork in the smoker. He notes it still needs time, but should be ready soon.'},
+  {src:'img/farmers1.jpg', cap:'San Luis Obispo residents enter and exit farmer\'s market on a Thursday evening, where G Brothers sells kettle corn every week.'},
+  {src:'img/kettle6.jpg', cap:'Leo Garcia and his son serve kettle corn to customers while they make conversation. Leo says he enjoys the familiarity and community that come with farmer\'s market.'},
+  {src:'img/ino7.jpg', cap:'G Brothers makes sure to have two stands set up on each side of farmer\'s market. Leo and Ino are always on the same page while running their multi-faceted business.'}
+];
+
+let gIdx = 0;
+
+function setPhoto(i){
+  const p = photos[i];
+  const full = BASE + p.src;
+  document.getElementById('mainPhoto').src = full;
+  document.getElementById('mainPhoto').alt = p.cap;
+  document.getElementById('mainCaption').textContent = p.cap;
+  document.getElementById('blurBg').style.backgroundImage = `url('${full}')`;
+  document.getElementById('gCounter').textContent = `${i+1} / ${photos.length}`;
+}
+function gNext(){gIdx=(gIdx+1)%photos.length;setPhoto(gIdx)}
+function gPrev(){gIdx=(gIdx-1+photos.length)%photos.length;setPhoto(gIdx)}
+setPhoto(0);
+
+function openLightbox(i){
+  document.getElementById('lightboxImg').src = BASE+photos[i].src;
+  document.getElementById('lightboxCaption').textContent = photos[i].cap;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeLightboxOutside(e){if(e.target===document.getElementById('lightbox')) closeLightbox();}
+function lightboxNav(dir){
+  gIdx=(gIdx+dir+photos.length)%photos.length;
+  setPhoto(gIdx);
+  openLightbox(gIdx);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') closeLightbox();
+  if(document.getElementById('lightbox').classList.contains('open')){
+    if(e.key==='ArrowRight') lightboxNav(1);
+    if(e.key==='ArrowLeft') lightboxNav(-1);
+  }
+});
+
+let currentAudio = null;
+let currentCard = null;
+let currentStatus = null;
+
+function playAudio(n){
+  const aud = document.getElementById('aud'+n);
+  const card = document.getElementById('card'+n);
+  const status = document.getElementById('status'+n);
+
+  if(currentAudio && currentAudio !== aud){
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+    currentCard.classList.remove('playing');
+    currentStatus.textContent = 'Click to play';
+  }
+
+  if(aud.paused){
+    aud.play();
+    card.classList.add('playing');
+    status.textContent = '▶ Playing...';
+    currentAudio = aud;
+    currentCard = card;
+    currentStatus = status;
+  } else {
+    aud.pause();
+    card.classList.remove('playing');
+    status.textContent = 'Click to play';
+  }
+}
+
+[1,2,3].forEach(n=>{
+  document.getElementById('aud'+n).addEventListener('ended',()=>{
+    document.getElementById('card'+n).classList.remove('playing');
+    document.getElementById('status'+n).textContent = 'Click to play';
+  });
+});
+
+function scrollToMap(){
+  document.getElementById('storymap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+window.addEventListener('scroll',()=>{
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visible')});
+},{threshold:0.12});
+document.querySelectorAll('.story-p,.pull-quote,.fade-in').forEach(el=>observer.observe(el));
+
+const steps = document.querySelectorAll('.scroll-step');
+const vizTitles = [
+  'Immigrants as a share of U.S. business owners',
+  'Immigrants as a share of Main Street business owners',
+  'Immigrants in the U.S. food industry (2019–2023)',
+  'The full picture'
+];
+const allBarGroups = ['barsA','barsB','barsC','barsD'];
+const bigStats = ['21%','27%','21%','34%'];
+const bigLabels = ['of all U.S. business owners','of Main Street business owners','of all U.S. food industry workers','of restaurant owners'];
+
+function animateBars(groupId){
+  const rows = document.querySelectorAll('#'+groupId+' .bar-row');
+  rows.forEach((r,i)=>{
+    setTimeout(()=>{
+      r.classList.add('show');
+      const fill = r.querySelector('.bar-fill');
+      if(fill && fill.dataset.w) fill.style.width = fill.dataset.w+'%';
+    }, i*160);
+  });
+}
+
+function showStep(idx){
+  steps.forEach((s,i)=>s.classList.toggle('active',i===idx));
+  document.getElementById('vizTitle').textContent = vizTitles[idx];
+  document.getElementById('bigStat').textContent = bigStats[idx];
+  document.getElementById('bigLabel').textContent = bigLabels[idx];
+  allBarGroups.forEach((g,i)=>{
+    const el = document.getElementById(g);
+    if(i===idx){
+      el.style.display='block';
+      animateBars(g);
+    } else {
+      el.style.display='none';
+      document.querySelectorAll('#'+g+' .bar-row').forEach(r=>{
+        r.classList.remove('show');
+        const fill = r.querySelector('.bar-fill');
+        if(fill && fill.dataset.w) fill.style.width='0';
+      });
+    }
+  });
+}
+
+const stepObserver = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const idx = parseInt(e.target.dataset.step);
+      showStep(idx);
+    }
+  });
+},{threshold:0.5, rootMargin:'-10% 0px -40% 0px'});
+steps.forEach(s=>stepObserver.observe(s));
+showStep(0);
+
+/* ── HAMBURGER MENU ── */
+function toggleMenu(){
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('mobileMenu');
+  btn.classList.toggle('open');
+  menu.classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+// Close menu when clicking outside
+document.addEventListener('click', e => {
+  const menu = document.getElementById('mobileMenu');
+  const btn = document.getElementById('hamburger');
+  if(menu.classList.contains('open') && !menu.contains(e.target) && !btn.contains(e.target)){
+    closeMenu();
+  }
+});
+
+/* ── MOBILE DATA STEPPER ── */
+const mobileStepData = [
+  {h:'More than 1 in 5 business owners are immigrants', p:'Immigrants make up 21% of all business owners in America — higher than their share of the labor force (17%) or the total population (14%).'},
+  {h:'On Main Street, that presence grows even stronger', p:'Among small business owners on Main Street, immigrants own 27% of businesses. In restaurants and grocery stores, they own roughly 1 in 3.'},
+  {h:'Across the entire food industry, immigrants are everywhere', p:'Between 2019 and 2023, immigrants represented 21% of all U.S. food industry workers — from the farm to the warehouse to the store.'},
+  {h:'From the farm to the restaurant, immigrants built the table we all eat from', p:'1 in 3 restaurant owners in the U.S. is an immigrant. In San Luis Obispo, that story plays out every day — at G Brothers, La Botana 805, and Kumi Ko.'}
+];
+let mobileDataIdx = 0;
+
+function updateMobileDataDisplay(){
+  const counter = document.getElementById('mobileDataCounter');
+  const textEl = document.getElementById('mobileStepText');
+  if(counter) counter.textContent = (mobileDataIdx+1) + ' / ' + mobileStepData.length;
+  if(textEl){
+    const d = mobileStepData[mobileDataIdx];
+    textEl.innerHTML = '<h3 style="font-family:Playfair Display,serif;font-size:1.2rem;color:var(--green);margin-bottom:0.5rem;line-height:1.35">'+d.h+'</h3><p style="font-size:0.95rem;line-height:1.7;color:#333">'+d.p+'</p>';
+  }
+  showStep(mobileDataIdx);
+}
+function mobileDataNext(){
+  mobileDataIdx = (mobileDataIdx+1) % mobileStepData.length;
+  updateMobileDataDisplay();
+}
+function mobileDataPrev(){
+  mobileDataIdx = (mobileDataIdx - 1 + mobileStepData.length) % mobileStepData.length;
+  updateMobileDataDisplay();
+}
+
+/* ── RESPONSIVE INIT ── */
+function handleResize(){
+  const isMobile = window.innerWidth <= 768;
+  const mobileNav = document.getElementById('mobileDataNav');
+  const mobileText = document.getElementById('mobileStepText');
+  if(mobileNav) mobileNav.style.display = isMobile ? 'flex' : 'none';
+  if(mobileText) mobileText.style.display = isMobile ? 'block' : 'none';
+  if(isMobile) updateMobileDataDisplay();
+}
+window.addEventListener('resize', handleResize);
+handleResize();
+
+/* ── TOUCH-FRIENDLY AUDIO (tap toggles; no hover needed) ── */
+// Swap GIF-to-photo on tap for mobile
+[1,2,3].forEach(n => {
+  const img = document.getElementById('img'+n);
+  if(!img) return;
+  let tapped = false;
+  img.addEventListener('touchstart', e => {
+    e.stopPropagation();
+    if(!tapped){
+      tapped = true;
+      const orig = img.dataset.gif || img.src;
+      img.dataset.gif = img.src;
+      // swap to photo on first tap, audio handles play
+    }
+  }, {passive:true});
+});
+</script>
+</body>
+</html>
